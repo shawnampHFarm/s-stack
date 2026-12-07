@@ -21,6 +21,10 @@ Everything decisive is compiled into a research vault following [Karpathy's LLM 
 The social lane (Reddit, X, YouTube, Hacker News) depends on [last30days](https://github.com/mvanhorn/last30days-skill).
 
 
+### Bundled: Matt Pocock's skills
+
+[mattpocock/skills](https://github.com/mattpocock/skills) at commit `3e16bfa` (2026-12-06) is copied unchanged into `skills/` under its own names, under its MIT license ([vendor/mattpocock/LICENSE](vendor/mattpocock/LICENSE)). Packs: `mattpocock` (engineering, productivity and misc) and `mattpocock-in-progress` (his unfinished skills). Skills marked `disable-model-invocation: true` run only when you type their slash command, such as `/wayfinder`. [s-wayfinder](skills/s-wayfinder/SKILL.md) is s-stack's Claude Code version of `wayfinder`, and [s-grill](skills/s-grill/SKILL.md) asks any grilling round as AskUserQuestion blocks. To refresh, copy the upstream skill folders again and record the new commit here.
+
 ## Install
 
 Requires Python 3, Git, and an environment that supports directory symlinks. On Windows, symlink creation may require additional OS permissions. Clone this repository to a persistent location, then run from its root:
@@ -30,7 +34,7 @@ python3 scripts/install.py install --target ~/.claude/skills --dry-run
 python3 scripts/install.py install --target ~/.claude/skills
 ```
 
-Pass `--pack` once per run; to install every pack, run the installer once for each of `core`, `engineering`, `maintainer` and `personal`. Choose your agent's actual skills directory explicitly. The default core pack installs s-research, s-scope, and s-evidence. Use `--pack engineering` for s-build, s-review, s-deliver, s-launch, s-survey and s-decide, `--pack maintainer` for s-skill-audit, `--pack personal` for s-bookmarks and s-daily, or repeat `--skill NAME` to select individual skills. [targets.json](targets.json) lists candidate paths; it does not certify discovery support.
+Pass `--pack` once per run; to install every pack, run the installer once for each of `core`, `engineering`, `maintainer`, `personal`, `mattpocock` and `mattpocock-in-progress`. Choose your agent's actual skills directory explicitly. The default core pack installs s-research, s-scope, and s-evidence. Use `--pack engineering` for s-build, s-review, s-deliver, s-launch, s-survey and s-decide, `--pack maintainer` for s-skill-audit, `--pack personal` for s-bookmarks and s-daily, or repeat `--skill NAME` to select individual skills. [targets.json](targets.json) lists candidate paths; it does not certify discovery support.
 
 Existing entries are moved to timestamped backups under `~/.local/state/s-stack/`. The installer prints a receipt path. Repeated installs leave matching links alone. It does not alter global rules, agent settings, plugins, or upstream installations.
 
@@ -47,7 +51,7 @@ A cloud session sees only the repository's `.claude/skills` and what its environ
 
 ```sh
 git clone --depth 1 https://github.com/shawnampHFarm/s-stack ~/s-stack
-for p in core engineering maintainer personal; do python3 ~/s-stack/scripts/install.py install --target ~/.claude/skills --pack "$p"; done
+for p in core engineering maintainer personal mattpocock mattpocock-in-progress; do python3 ~/s-stack/scripts/install.py install --target ~/.claude/skills --pack "$p"; done
 ```
 
 A private repository needs the session's GitHub access to reach it; otherwise make the repository public or vendor the skills into the project's `.claude/skills`.

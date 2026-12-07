@@ -11,7 +11,8 @@
     "s-deliver",
     "s-launch",
     "s-survey",
-    "s-decide"
+    "s-decide",
+    "s-wayfinder"
   ],
   "maintainer": [
     "s-skill-audit"
@@ -19,5 +20,49 @@
   "personal": [
     "s-bookmarks",
     "s-daily"
+  ],
+  "mattpocock": [
+    "ask-matt",
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "grill-with-docs",
+    "implement-spec",
+    "implement",
+    "improve-codebase-architecture",
+    "pr",
+    "prototype",
+    "research",
+    "retro",
+    "setup-matt-pocock-skills",
+    "tdd",
+    "to-spec",
+    "to-tickets",
+    "triage",
+    "wayfinder",
+    "wizard",
+    "git-guardrails-claude-code",
+    "migrate-to-shoehorn",
+    "scaffold-exercises",
+    "setup-pre-commit",
+    "grill-me",
+    "grilling",
+    "handoff",
+    "teach",
+    "to-questionnaire",
+    "wait-what",
+    "writing-for-agents"
+  ],
+  "mattpocock-in-progress": [
+    "chief-of-staff",
+    "claude-handoff",
+    "loop-me",
+    "perfect-docs",
+    "setup-ts-deep-modules",
+    "software-factory",
+    "writing-beats",
+    "writing-fragments",
+    "writing-shape"
   ]
 }

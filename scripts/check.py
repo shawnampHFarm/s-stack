@@ -11,16 +11,21 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+VENDORED_PACKS = ('mattpocock', 'mattpocock-in-progress')
+
+
 def main():
     entries = {}
+    packs = json.loads((ROOT / 'packs.json').read_text())
+    vendored = {name for pack in VENDORED_PACKS for name in packs.get(pack, [])}
     for path in sorted((ROOT / 'skills').glob('*/SKILL.md')):
         text = path.read_text()
-        match = re.match(r'---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n', text)
+        match = re.match(r'---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n(?:(?!---\n)[^\n]*\n)*---\n', text)
         assert match, 'Invalid frontmatter: ' + str(path)
         name, description = match.groups()
         assert name == path.parent.name and len(description) <= 1024, name
         # Claude Code substitutes $0, $1, ... and $ARGUMENTS in a skill body with the invocation's arguments.
-        assert not re.search(r'\$(\d|ARGUMENTS)', text), f'{name}: write amounts without $N (Claude Code treats $N as an argument)'
+        assert name in vendored or not re.search(r'\$(\d|ARGUMENTS)', text), f'{name}: write amounts without $N (Claude Code treats $N as an argument)'
         assert name not in entries, 'Duplicate name: ' + name
         entries[name] = (description, path.relative_to(ROOT).as_posix())
     for pack, names in json.loads((ROOT / 'packs.json').read_text()).items():
@@ -33,6 +38,10 @@ def main():
     assert (ROOT / 'INDEX.md').read_text() == index, 'Run with --write-index'
     for path in ROOT.rglob('*.md'):
         if '.local' in path.parts or 'node_modules' in path.parts:
+            continue
+        # Vendored skills link to files in the project they run in, not in s-stack.
+        rel = path.relative_to(ROOT).parts
+        if len(rel) > 1 and rel[0] == 'skills' and rel[1] in vendored:
             continue
         for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
             if ':' in link or link.startswith('#'):
