@@ -2,7 +2,8 @@
   "core": [
     "s-research",
     "s-scope",
-    "s-evidence"
+    "s-evidence",
+    "s-grill"
   ],
   "engineering": [
     "s-build",
