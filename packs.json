@@ -12,7 +12,8 @@
     "s-launch",
     "s-survey",
     "s-decide",
-    "s-wayfinder"
+    "s-wayfinder",
+    "s-nudge"
   ],
   "maintainer": [
     "s-skill-audit"
