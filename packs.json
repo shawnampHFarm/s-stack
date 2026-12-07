@@ -1,0 +1,22 @@
+{
+  "core": [
+    "s-research",
+    "s-scope",
+    "s-evidence"
+  ],
+  "engineering": [
+    "s-build",
+    "s-review",
+    "s-deliver",
+    "s-launch",
+    "s-survey",
+    "s-decide"
+  ],
+  "maintainer": [
+    "s-skill-audit"
+  ],
+  "personal": [
+    "s-bookmarks",
+    "s-daily"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "note": "Claude Code loads ~/.claude/skills (user) and .claude/skills (project). Other candidates are not certified; check collisions before installation.",
+  "candidates": {
+    "claude": "~/.claude/skills",
+    "codex": "~/.codex/skills",
+    "cursor": "~/.cursor/skills",
+    "shared": "~/.agents/skills",
+    "hermes": "~/.hermes/skills"
+  },
+  "verified": [
+    "claude"
+  ],
+  "primary_host": "claude-code",
+  "integration_reference": "hosts/claude.md"
+}
